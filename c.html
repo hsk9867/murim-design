@@ -83,6 +83,22 @@ nav{display:flex;gap:26px;font-size:14.5px}
 .it em{position:absolute;left:18px;top:16px;z-index:1;font-style:normal;font-size:11.5px;color:var(--g)}
 .gnote{padding:16px 60px 0;font-size:12.5px;color:var(--g2);display:flex;justify-content:space-between;gap:16px}
 
+/* 체험 */
+.etabs button{color:var(--g);padding-bottom:3px;border-bottom:1px solid transparent}.etabs button.on{color:var(--ink);border-color:var(--ink)}
+.exp{display:grid;grid-template-columns:1.7fr 1fr;gap:60px;padding:0 60px;align-items:center;--e:.68;--g2a:.53}
+.stage{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1672/940;background:#000}
+.vw{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}.vw.on{opacity:1}
+.vw img,.vw svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vw .tn{opacity:var(--e)}.vw .gl{fill:#05080b;opacity:var(--g2a)}
+.vl{position:absolute;right:20px;top:16px;color:#fff;font-size:13px;z-index:3;text-shadow:0 1px 8px rgba(0,0,0,.5)}.vl b{font-size:26px;font-weight:500;margin-right:6px}
+.big b{font-size:88px;font-weight:300;letter-spacing:-.04em;line-height:1}.big span{font-size:17px;color:var(--g);margin-left:8px}
+.cl{color:var(--g);margin-top:10px}
+#er{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin-top:26px;background:linear-gradient(90deg,#111,#ddd) center/100% 2px no-repeat;cursor:pointer}
+#er::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid #111}
+#er::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:1.5px solid #111}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--g);margin-top:4px}
+.pre{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:26px}.pre button{font-size:15px;color:var(--g);padding:6px 2px;border-bottom:1px solid transparent}.pre button.on{color:var(--ink);border-color:var(--ink)}
+.nt{font-size:12.5px;color:var(--g2);margin-top:26px;line-height:1.6}
 /* 두 칸 */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 4px}
 .du{position:relative;aspect-ratio:1/1.12;overflow:hidden;background:#000;color:#fff}
@@ -137,7 +153,7 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
   .sh{padding:0 20px 20px;flex-direction:column;gap:14px}.sh h2{font-size:22px}
   .grid{grid-template-columns:1fr 1fr}.it:last-child{display:none}.it{padding:0 14px 20px}.it img{width:calc(100% + 28px);margin:0 -14px 12px}
   .gnote{padding:14px 20px 0;flex-direction:column;gap:8px}.gnote .ul{align-self:flex-start}
-  .duo{grid-template-columns:1fr}.du{aspect-ratio:1/1.1}
+  .exp{grid-template-columns:1fr;gap:30px;padding:0 20px}.stage{border-radius:16px;margin:0 -8px}.big b{font-size:68px}.duo{grid-template-columns:1fr}.du{aspect-ratio:1/1.1}
   .lst{grid-template-columns:1fr;padding:0 20px;gap:34px}.lst h2{font-size:22px}
   .row{font-size:17px;padding:22px 0;grid-template-columns:30px 1fr}.row span{grid-column:2;margin-top:-10px}
   .find{padding:0 20px}.find h2{font-size:22px}
@@ -148,7 +164,7 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
 <body>
 
 <header id="hdr"><div class="pad hd">
-  <nav><a>제품</a><a>썬팅 체험</a><a>판매·시공점</a><a>거래처</a><a>더 알아보기</a></nav>
+  <nav><a>제품</a><a href="#exp">썬팅 체험</a><a>판매·시공점</a><a>거래처</a><a>더 알아보기</a></nav>
   <a class="logo">MURIM</a>
   <div class="hr"><a class="x">KO</a><a class="x">검색</a><a>로그인</a><a class="x">견적 문의</a><button class="burger" aria-label="메뉴"></button></div>
 </div></header>
@@ -192,9 +208,30 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
   <div class="gnote"><span>제품명과 수치는 예시이며 실제 값이 아닙니다.</span><a class="ul" style="font-size:13px;color:var(--ink)">성능 비교표 보기</a></div>
 </div>
 
+<div class="sec rv" id="exp">
+  <div class="sh"><h2>썬팅 농도 체험</h2><div class="tabs etabs" id="etabs"><button class="on" data-v="out">외부</button><button data-v="in">운전석 실내</button></div></div>
+  <div class="exp">
+    <div class="stage" id="stage">
+      <div class="vw out on"><img src="img/car-clear.webp" alt="차량 외부"><img class="tn" src="img/car-dark.webp" alt=""></div>
+      <div class="vw in"><img src="img/driver.webp" alt="운전석 실내" loading="lazy">
+        <svg viewBox="0 0 1672 940" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="sf"><feGaussianBlur stdDeviation="4"/></filter></defs><g filter="url(#sf)" class="gl"><polygon points="0,0 115,0 260,95 390,205 480,310 565,425 650,560 698,628 0,722"/><polygon points="598,108 650,72 900,47 1250,20 1600,3 1672,0 1672,537 1200,546 835,549 790,522 742,452 692,332 642,205"/></g></svg></div>
+      <span class="vl"><b id="ev2">35%</b> 전체 유리</span>
+      <span class="ai" id="eai">AI 연출 이미지 · 360° 회전은 본 제작에서 적용</span>
+    </div>
+    <div class="ctl">
+      <div class="big"><b id="ev">35</b><span>% VLT</span></div>
+      <p class="cl">전체 유리 가시광선 투과율</p>
+      <input type="range" id="er" min="5" max="90" value="35" aria-label="썬팅 농도">
+      <div class="ends"><span>진하게</span><span>연하게</span></div>
+      <div class="pre" id="epre"><button>5</button><button>15</button><button>25</button><button class="on">35</button><button>50</button><button>70</button><button>90</button></div>
+      <p class="nt">참고용 화면입니다. 실제 시공 결과와 밤길 시야는 다를 수 있습니다.</p>
+    </div>
+  </div>
+</div>
+
 <div class="sec rv">
   <div class="duo">
-    <a class="du k"><img src="img/car-34.webp" alt="3D 체험"><div class="tx"><h3>3D로 돌려 보기</h3><p>붙이기 전에 유리별로 농도를 바꿔 봅니다</p><span class="ul">체험 시작</span></div><span class="ai">AI 연출 이미지</span></a>
+    <a class="du k"><img src="img/car-34.webp" alt="시공점 찾기"><div class="tx"><h3>가까운 시공점</h3><p>상담부터 시공까지 가까운 곳에서</p><span class="ul">찾아보기</span></div><span class="ai">AI 연출 이미지</span></a>
     <a class="du w"><img src="img/roll.webp" alt="샘플" loading="lazy"><div class="tx"><h3>샘플 요청</h3><p>직접 보고 결정하세요</p><span class="ul">요청하기</span></div></a>
   </div>
 </div>
@@ -241,6 +278,10 @@ const rail=document.getElementById('rail'),dots=[...document.getElementById('dot
 rail.addEventListener('scroll',()=>{const c=rail.scrollLeft+rail.clientWidth/2;let k=0,m=1e9;sl.forEach((s,i)=>{const d=Math.abs(s.offsetLeft+s.offsetWidth/2-c);if(d<m){m=d;k=i}});dots.forEach((d,i)=>d.classList.toggle('on',i===k));},{passive:true});
 const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));rail.scrollTo({left:sl[i].offsetLeft+sl[i].offsetWidth/2-rail.clientWidth/2,behavior:"smooth"})},cur=()=>dots.findIndex(d=>d.classList.contains("on"));
 document.getElementById("prv").onclick=()=>go(cur()-1);document.getElementById("nxt").onclick=()=>go(cur()+1);dots.forEach((d,i)=>d.onclick=()=>go(i));
+const ex=document.querySelector(".exp"),er=document.getElementById("er"),ep=[...document.getElementById("epre").children];
+const setE=v=>{v=+v;er.value=v;document.getElementById("ev").textContent=v;document.getElementById("ev2").textContent=v+"%";ex.style.setProperty("--e",Math.max(0,Math.min(1,1-(v-5)*.0108)).toFixed(3));ex.style.setProperty("--g2a",((1-v/100)*.82).toFixed(3));ep.forEach(b=>b.classList.toggle("on",+b.textContent===v))};
+er.addEventListener("input",e=>setE(e.target.value));ep.forEach(b=>b.onclick=()=>setE(b.textContent));
+document.getElementById("etabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...e.currentTarget.children].forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".vw").forEach(v=>v.classList.toggle("on",v.classList.contains(b.dataset.v)));document.getElementById("eai").textContent=b.dataset.v==="out"?"AI 연출 이미지 · 360° 회전은 본 제작에서 적용":"AI 연출 이미지"});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
 </script>
