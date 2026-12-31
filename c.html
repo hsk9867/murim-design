@@ -55,10 +55,13 @@ nav{display:flex;gap:26px;font-size:14.5px}
 .slide p{font-size:17px;line-height:1.5;color:var(--g);max-width:680px;margin:14px auto 0;min-height:52px}
 .slide .ph{position:relative;margin-top:34px;border-radius:22px;overflow:hidden;aspect-ratio:16/8.6;background:#111}
 .slide .ph img{width:100%;height:100%;object-fit:cover}
+.solo{padding:0 20px;margin-bottom:130px}.solo .slide{width:min(100%,1120px);margin:0 auto}
+.railw{position:relative}.arw{position:absolute;top:calc(50% + 60px);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 14px rgba(0,0,0,.14);font-size:26px;line-height:44px;z-index:5}.arw.p{left:24px}.arw.n{right:24px}
+.dots i{cursor:pointer}
 .dots{display:flex;gap:8px;justify-content:center;margin-top:28px}
 .dots i{width:6px;height:6px;border-radius:50%;background:#d6d6d6}.dots i.on{background:var(--ink)}
 /* 운전석 비교 */
-.cmpv{user-select:none;touch-action:pan-y}
+.cmpv{user-select:none}.cmpv input{touch-action:pan-y}
 .cmpv img{position:absolute;inset:0}
 .cmpv .after{filter:brightness(.74) contrast(1.06)}
 .cmpv .before{filter:brightness(1.22) contrast(.86);clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
@@ -127,7 +130,7 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
   .tints{flex-wrap:wrap;justify-content:center}.tints span{flex:0 0 100%;margin:0 0 6px}
   .tints button{min-width:42px}
   .say{padding:90px 24px}.say p{font-size:21px}
-  .rail{padding:0 20px;gap:10px}.slide{flex-basis:86vw}
+  .solo{margin-bottom:90px}.arw{display:none}.rail{padding:0 20px;gap:10px}.slide{flex-basis:86vw}
   .slide h2{font-size:22px}.slide p{font-size:15px;min-height:68px}
   .slide .ph{aspect-ratio:1/1.05;border-radius:16px;margin-top:24px}
   .sec{padding-top:100px}
@@ -163,9 +166,10 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
 
 <div class="say rv"><p><b>무림은 썬팅필름을 직접 만들어 공급합니다.</b> 농도별 차이를 눈으로 보고, 성능 수치로 비교한 뒤 고르세요. 자동차와 건물, 그리고 안전을 위한 필름까지.</p></div>
 
-<div class="rail rv" id="rail">
-  <div class="slide"><h2>운전석에서 확인하는 차이</h2><p>손잡이를 좌우로 끌어 필름이 없을 때와 붙였을 때를 비교해 보세요.</p>
-    <div class="ph cmpv" id="cmpv"><img class="after" src="img/driver.webp" alt="필름 시공 후"><img class="before" src="img/driver.webp" alt=""><div class="bar"></div><span class="lb l">필름 없음</span><span class="lb r">필름 시공</span><input type="range" min="0" max="100" value="50" aria-label="전후 비교"><span class="ai" style="bottom:auto;top:14px">AI 연출 이미지 · 밝기 차이는 연출</span></div></div>
+<div class="solo rv"><div class="slide"><h2>운전석에서 확인하는 차이</h2><p>손잡이를 좌우로 끌어 필름이 없을 때와 붙였을 때를 비교해 보세요.</p>
+    <div class="ph cmpv" id="cmpv"><img class="after" src="img/driver.webp" alt="필름 시공 후"><img class="before" src="img/driver.webp" alt=""><div class="bar"></div><span class="lb l">필름 없음</span><span class="lb r">필름 시공</span><input type="range" min="0" max="100" value="50" aria-label="전후 비교"><span class="ai" style="bottom:auto;top:14px">AI 연출 이미지 · 밝기 차이는 연출</span></div></div></div>
+
+<div class="railw rv"><div class="rail" id="rail">
   <div class="slide"><h2>차의 인상을 바꾸는 유리</h2><p>농도에 따라 달라지는 외관과 사생활 보호를 확인하세요.</p>
     <div class="ph"><img src="img/win.webp" alt="차량 유리" loading="lazy"><span class="ai">AI 연출 이미지</span></div></div>
   <div class="slide"><h2>건물의 유리까지</h2><p>냉방비 절감과 사생활 보호. 사무실, 상가, 주택 유리에 맞춰 고릅니다.</p>
@@ -173,7 +177,8 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
   <div class="slide"><h2>만드는 곳이 직접 책임집니다</h2><p>원단 생산부터 검사, 출고까지 어떻게 관리하는지 공개합니다.</p>
     <div class="ph"><img src="img/film.webp" alt="필름 원단"><span class="ai">AI 연출 이미지</span></div></div>
 </div>
-<div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+<button class="arw p" id="prv" aria-label="이전">‹</button><button class="arw n" id="nxt" aria-label="다음">›</button></div>
+<div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
 
 <div class="sec rv">
   <div class="sh"><h2>자동차용 필름</h2><div class="tabs"><b>자동차용</b><span>건축용</span><span>안전·보호</span><span>전체 보기</span></div></div>
@@ -233,6 +238,8 @@ const hdr=document.getElementById('hdr'),hero=document.querySelector('.hero');
 addEventListener('scroll',()=>hdr.classList.toggle('s',scrollY>hero.offsetHeight-70),{passive:true});
 const rail=document.getElementById('rail'),dots=[...document.getElementById('dots').children],sl=[...rail.children];
 rail.addEventListener('scroll',()=>{const c=rail.scrollLeft+rail.clientWidth/2;let k=0,m=1e9;sl.forEach((s,i)=>{const d=Math.abs(s.offsetLeft+s.offsetWidth/2-c);if(d<m){m=d;k=i}});dots.forEach((d,i)=>d.classList.toggle('on',i===k));},{passive:true});
+const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));rail.scrollTo({left:sl[i].offsetLeft+sl[i].offsetWidth/2-rail.clientWidth/2,behavior:"smooth"})},cur=()=>dots.findIndex(d=>d.classList.contains("on"));
+document.getElementById("prv").onclick=()=>go(cur()-1);document.getElementById("nxt").onclick=()=>go(cur()+1);dots.forEach((d,i)=>d.onclick=()=>go(i));
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
 </script>
