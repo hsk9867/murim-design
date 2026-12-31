@@ -72,12 +72,12 @@ nav{display:flex;gap:26px;font-size:14.5px}
 .sh{display:flex;justify-content:space-between;align-items:baseline;padding:0 60px 26px}
 .sh h2{font-size:27px;font-weight:400;letter-spacing:-.02em}
 .tabs{display:flex;gap:22px;font-size:15px;color:var(--g)}.tabs b{font-weight:400;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 4px}
-.it{background:var(--tile);aspect-ratio:1/1.24;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 4px}
+.it{position:relative;display:flex;flex-direction:column;padding:0 18px 22px;overflow:hidden}.it img{width:calc(100% + 36px);max-width:none;margin:0 -18px 16px;height:auto;aspect-ratio:1122/1402;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}.it:hover img{transform:scale(1.03)}
 .film{position:absolute;left:50%;top:44%;width:58%;aspect-ratio:1.5;transform:translate(-50%,-50%) rotate(-14deg);border-radius:4px;background:linear-gradient(135deg,rgba(255,255,255,.55),transparent 42%),rgba(12,14,16,var(--d));box-shadow:0 22px 30px -18px rgba(0,0,0,.35);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .it:hover .film{transform:translate(-50%,-54%) rotate(-9deg) scale(1.04)}
 .it b{font-weight:500;font-size:14.5px;position:relative}.it small{font-size:13px;color:var(--g);position:relative;margin-top:3px}
-.it em{position:absolute;left:18px;top:16px;font-style:normal;font-size:11.5px;color:var(--g)}
+.it em{position:absolute;left:18px;top:16px;z-index:1;font-style:normal;font-size:11.5px;color:var(--g)}
 .gnote{padding:16px 60px 0;font-size:12.5px;color:var(--g2);display:flex;justify-content:space-between;gap:16px}
 
 /* 두 칸 */
@@ -85,7 +85,7 @@ nav{display:flex;gap:26px;font-size:14.5px}
 .du{position:relative;aspect-ratio:1/1.12;overflow:hidden;background:#000;color:#fff}
 .du img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .du:hover img{transform:scale(1.04)}
-.du.k img{object-position:50% 100%}.du.w img{object-position:50% 100%;top:16%;height:84%;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}.du.w{background:#d2d2d4}
+.du.k img{object-position:50% 100%}.du.w img{object-position:50% 100%}.du.w{background:#f2f2f2}
 .du .tx{position:absolute;left:0;right:0;top:54px;text-align:center;z-index:2}
 .du.w{color:var(--ink)}
 .du h3{font-size:23px;font-weight:400;letter-spacing:-.02em}
@@ -132,7 +132,7 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
   .slide .ph{aspect-ratio:1/1.05;border-radius:16px;margin-top:24px}
   .sec{padding-top:100px}
   .sh{padding:0 20px 20px;flex-direction:column;gap:14px}.sh h2{font-size:22px}
-  .grid{grid-template-columns:1fr 1fr}.it{padding:14px}.it:last-child{display:none}
+  .grid{grid-template-columns:1fr 1fr}.it{padding:0 14px 20px}.it img{width:calc(100% + 28px);margin:0 -14px 12px}
   .gnote{padding:14px 20px 0;flex-direction:column;gap:8px}.gnote .ul{align-self:flex-start}
   .duo{grid-template-columns:1fr}.du{aspect-ratio:1/1.1}
   .lst{grid-template-columns:1fr;padding:0 20px;gap:34px}.lst h2{font-size:22px}
@@ -166,21 +166,22 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
 <div class="rail rv" id="rail">
   <div class="slide"><h2>운전석에서 확인하는 차이</h2><p>손잡이를 좌우로 끌어 필름이 없을 때와 붙였을 때를 비교해 보세요.</p>
     <div class="ph cmpv" id="cmpv"><img class="after" src="img/driver.webp" alt="필름 시공 후"><img class="before" src="img/driver.webp" alt=""><div class="bar"></div><span class="lb l">필름 없음</span><span class="lb r">필름 시공</span><input type="range" min="0" max="100" value="50" aria-label="전후 비교"><span class="ai" style="bottom:auto;top:14px">AI 연출 이미지 · 밝기 차이는 연출</span></div></div>
+  <div class="slide"><h2>차의 인상을 바꾸는 유리</h2><p>농도에 따라 달라지는 외관과 사생활 보호를 확인하세요.</p>
+    <div class="ph"><img src="img/win.webp" alt="차량 유리" loading="lazy"><span class="ai">AI 연출 이미지</span></div></div>
   <div class="slide"><h2>건물의 유리까지</h2><p>냉방비 절감과 사생활 보호. 사무실, 상가, 주택 유리에 맞춰 고릅니다.</p>
-    <div class="ph"><img src="img/building.webp" alt="건축용 필름"><span class="ai">AI 연출 이미지</span></div></div>
+    <div class="ph"><img src="img/room.webp" alt="건축용 필름" loading="lazy"><span class="ai">AI 연출 이미지</span></div></div>
   <div class="slide"><h2>만드는 곳이 직접 책임집니다</h2><p>원단 생산부터 검사, 출고까지 어떻게 관리하는지 공개합니다.</p>
     <div class="ph"><img src="img/film.webp" alt="필름 원단"><span class="ai">AI 연출 이미지</span></div></div>
 </div>
-<div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+<div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
 
 <div class="sec rv">
   <div class="sh"><h2>자동차용 필름</h2><div class="tabs"><b>자동차용</b><span>건축용</span><span>안전·보호</span><span>전체 보기</span></div></div>
   <div class="grid">
-    <a class="it"><em>농도 70</em><span class="film" style="--d:.3"></span><b>제품명 A 70</b><small>가시광선 투과율 00%</small></a>
-    <a class="it"><em>농도 50</em><span class="film" style="--d:.5"></span><b>제품명 A 50</b><small>가시광선 투과율 00%</small></a>
-    <a class="it"><em>농도 35</em><span class="film" style="--d:.68"></span><b>제품명 A 35</b><small>가시광선 투과율 00%</small></a>
-    <a class="it"><em>농도 15</em><span class="film" style="--d:.86"></span><b>제품명 A 15</b><small>가시광선 투과율 00%</small></a>
-    <a class="it"><em>농도 5</em><span class="film" style="--d:.97"></span><b>제품명 A 5</b><small>가시광선 투과율 00%</small></a>
+    <a class="it"><em>농도 70</em><img src="img/f70.webp" alt="농도 70 필름" width="1122" height="1402" loading="lazy"><b>제품명 A 70</b><small>가시광선 투과율 00%</small></a>
+    <a class="it"><em>농도 50</em><img src="img/f50.webp" alt="농도 50 필름" width="1122" height="1402" loading="lazy"><b>제품명 A 50</b><small>가시광선 투과율 00%</small></a>
+    <a class="it"><em>농도 35</em><img src="img/f35.webp" alt="농도 35 필름" width="1122" height="1402" loading="lazy"><b>제품명 A 35</b><small>가시광선 투과율 00%</small></a>
+    <a class="it"><em>농도 15</em><img src="img/f15.webp" alt="농도 15 필름" width="1122" height="1402" loading="lazy"><b>제품명 A 15</b><small>가시광선 투과율 00%</small></a>
   </div>
   <div class="gnote"><span>제품명과 수치는 예시이며 실제 값이 아닙니다.</span><a class="ul" style="font-size:13px;color:var(--ink)">성능 비교표 보기</a></div>
 </div>
@@ -188,7 +189,7 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
 <div class="sec rv">
   <div class="duo">
     <a class="du k"><img src="img/car-34.webp" alt="3D 체험"><div class="tx"><h3>3D로 돌려 보기</h3><p>붙이기 전에 유리별로 농도를 바꿔 봅니다</p><span class="ul">체험 시작</span></div><span class="ai">AI 연출 이미지</span></a>
-    <a class="du w"><img src="img/film.webp" alt="샘플"><div class="tx"><h3>샘플 요청</h3><p>직접 보고 결정하세요</p><span class="ul">요청하기</span></div></a>
+    <a class="du w"><img src="img/roll.webp" alt="샘플" loading="lazy"><div class="tx"><h3>샘플 요청</h3><p>직접 보고 결정하세요</p><span class="ul">요청하기</span></div></a>
   </div>
 </div>
 
