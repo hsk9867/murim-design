@@ -53,7 +53,7 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000);
 
 const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 100);
 const ctl = new OrbitControls(cam, renderer.domElement);
-ctl.target.set(0, innerWidth < innerHeight ? 0.2 : 0.6, 0); ctl.enablePan = false; ctl.enableDamping = true;
+ctl.target.set(0, innerWidth < innerHeight ? 0.2 : 0.6, 0); ctl.enablePan = false; ctl.enableDamping = true; ctl.dampingFactor = 0.09; ctl.rotateSpeed = Math.min(0.38, 0.38 * innerHeight / 700);
 ctl.minPolarAngle = 0.95; ctl.maxPolarAngle = 1.52; ctl.autoRotate = true; ctl.autoRotateSpeed = 0.8;
 function fit() { const a = innerWidth / innerHeight; cam.aspect = a; const d = Math.max(location.hash === "#embed" ? 6.3 : 8.2, 11.6 / a); ctl.minDistance = d * 0.7; ctl.maxDistance = d * 1.5;
   const dir = cam.position.clone().sub(ctl.target); if (dir.length() < 0.01) dir.set(0.62, 0.16, 0.76); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }
