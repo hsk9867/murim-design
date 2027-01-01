@@ -30,7 +30,7 @@ nav{display:flex;gap:26px;font-size:14.5px}
 
 /* 첫 화면 */
 .hero{position:relative;height:clamp(640px,100vh,1000px);background:#000;color:#fff;overflow:hidden}
-.hero .shot{position:absolute;left:50%;top:0;width:min(100%,1500px);transform:translate(-50%,-24%);aspect-ratio:16/9}.shot video,.shot svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shot svg{opacity:0;transition:opacity .8s ease}.hero.done .shot svg{opacity:var(--c,0)}.hl{display:flex;gap:28px;justify-content:center;margin-top:22px}
+.hero .shot{position:absolute;left:50%;top:0;width:min(84%,1280px);transform:translate(-50%,-17%);aspect-ratio:16/9;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 9%,#000 91%,transparent 99%),linear-gradient(0deg,transparent 2%,#000 17%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 1%,#000 9%,#000 91%,transparent 99%),linear-gradient(0deg,transparent 2%,#000 17%);mask-composite:intersect}.shot video,.shot svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shot svg{opacity:0;transition:opacity .8s ease}.hero.done .shot svg{opacity:var(--c,0)}.hl{display:flex;gap:28px;justify-content:center;margin-top:22px}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot .tinted{opacity:var(--t);transition:opacity .7s ease}
 .hero .cap{position:absolute;left:0;right:0;bottom:70px;text-align:center;z-index:2}
@@ -86,11 +86,11 @@ nav{display:flex;gap:26px;font-size:14.5px}
 /* 체험 */
 .etabs button{color:var(--g);padding-bottom:3px;border-bottom:1px solid transparent}.etabs button.on{color:var(--ink);border-color:var(--ink)}
 .exp{display:grid;grid-template-columns:1.7fr 1fr;gap:60px;padding:0 60px;align-items:center;--e:.68;--g2a:.53}
-.stage{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1672/940;background:#000}
+.stage{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#000}.stage .ai{right:auto;left:18px;bottom:auto;top:18px}
 .vw{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}.vw.on{opacity:1}
 .vw.d3.on{pointer-events:auto}.vw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vw img,.vw svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vw .tn{opacity:var(--e)}.vw .gl{fill:#05080b;opacity:var(--g2a)}
+.vw .gi{opacity:var(--e2,.35);transition:opacity .25s}.vw .gl{fill:#05080b;opacity:var(--g2a)}
 .vl{position:absolute;right:20px;top:16px;color:#fff;font-size:13px;z-index:3;text-shadow:0 1px 8px rgba(0,0,0,.5)}.vl b{font-size:26px;font-weight:500;margin-right:6px}
 .big b{font-size:88px;font-weight:300;letter-spacing:-.04em;line-height:1}.big span{font-size:17px;color:var(--g);margin-left:8px}
 .cl{color:var(--g);margin-top:10px}
@@ -153,10 +153,10 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
 .js .rv .it,.js .rv .row{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.16,.7,.2,1),padding .3s}
 .js .rv.in .it,.js .rv.in .row{opacity:1;transform:none}
 .js .rv.in .it:nth-child(2),.js .rv.in .row:nth-child(2){transition-delay:.1s}.js .rv.in .it:nth-child(3),.js .rv.in .row:nth-child(3){transition-delay:.2s}.js .rv.in .it:nth-child(4),.js .rv.in .row:nth-child(4){transition-delay:.3s}.js .rv.in .it:nth-child(5){transition-delay:.4s}
-.js .say.rv{opacity:1;transform:none}.say .w{opacity:.16;transition:opacity .7s ease}.say .w.on{opacity:1}
+.js .say.rv{opacity:1;transform:none}.say .w{display:inline-block;opacity:.13;transform:translateY(.18em);filter:blur(2px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .8s ease}.say .w.on{opacity:1;transform:none;filter:none}
 .ul{border-bottom:0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1)}
 a.ul:hover,a:hover>.tx .ul{background-size:0 1px;background-position:100% 100%}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .rv .ph img,.js .rv .stage .vw,.js .rv .du img,.hero.done .shot video,.hero.done .shot svg{transform:none}.say .w{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .rv .ph img,.js .rv .stage .vw,.js .rv .du img,.hero.done .shot video,.hero.done .shot svg{transform:none}.say .w{opacity:1;transform:none;filter:none}}
 @media (max-width:900px){
   .pad{padding:0 20px}
   .hd{height:60px;grid-template-columns:auto 1fr auto}
@@ -164,7 +164,7 @@ a.ul:hover,a:hover>.tx .ul{background-size:0 1px;background-position:100% 100%}
   .logo{font-size:20px;text-align:left;grid-column:1}
   .hr{gap:18px;font-size:14px}.hr .x{display:none}
   .hero{height:clamp(520px,78vh,660px)}
-  .hero .shot{width:100%;top:20%;transform:translateX(-50%)}
+  .hero .shot{width:90%;top:21%;transform:translateX(-50%)}
   .hero .cap{bottom:44px;padding:0 20px}
   .hero h1{font-size:23px}
   .tints{flex-wrap:wrap;justify-content:center}.tints span{flex:0 0 100%;margin:0 0 6px}
@@ -236,7 +236,7 @@ a.ul:hover,a:hover>.tx .ul{background-size:0 1px;background-position:100% 100%}
   <div class="sh"><h2>썬팅 농도 체험</h2><div class="tabs etabs" id="etabs"><button class="on" data-v="out">외부</button><button data-v="d3">3D로 돌려 보기</button><button data-v="in">운전석 실내</button></div></div>
   <div class="exp">
     <div class="stage" id="stage">
-      <div class="vw out on"><img src="img/car-clear.webp" alt="차량 외부"><img class="tn" src="img/car-dark.webp" alt=""></div>
+      <div class="vw out on"><img src="img/g-side.webp" alt="차량 외부" loading="lazy"><svg class="gi" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="eb"><feGaussianBlur stdDeviation="2.2"/></filter><mask id="em1"><polygon fill="#fff" filter="url(#eb)" points="752,652 1020,650 1024,520 1000,518 920,528 840,555 775,598 752,618"/></mask><mask id="em2"><polygon fill="#fff" filter="url(#eb)" points="1065,648 1067,520 1220,522 1330,540 1420,568 1505,600 1523,610 1505,630 1405,638"/></mask></defs><g mask="url(#em1)"><image href="img/car-clear.webp" x="20.5" y="33.7" width="1897.7" height="1019" preserveAspectRatio="none"/></g><g mask="url(#em2)"><image href="img/car-clear.webp" x="-178.5" y="33.7" width="2240.5" height="1019" preserveAspectRatio="none"/></g></svg></div>
       <div class="vw d3" id="d3"></div>
       <div class="vw in"><img src="img/driver.webp" alt="운전석 실내" loading="lazy">
         <svg viewBox="0 0 1672 940" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="sf"><feGaussianBlur stdDeviation="4"/></filter></defs><g filter="url(#sf)" class="gl"><polygon points="0,0 115,0 260,95 390,205 480,310 565,425 650,560 698,628 0,722"/><polygon points="598,108 650,72 900,47 1250,20 1600,3 1672,0 1672,537 1200,546 835,549 790,522 742,452 692,332 642,205"/></g></svg></div>
@@ -305,12 +305,12 @@ rail.addEventListener('scroll',()=>{const c=rail.scrollLeft+rail.clientWidth/2;l
 const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));rail.scrollTo({left:sl[i].offsetLeft+sl[i].offsetWidth/2-rail.clientWidth/2,behavior:"smooth"})},cur=()=>dots.findIndex(d=>d.classList.contains("on"));
 document.getElementById("prv").onclick=()=>go(cur()-1);document.getElementById("nxt").onclick=()=>go(cur()+1);dots.forEach((d,i)=>d.onclick=()=>go(i));
 const ex=document.querySelector(".exp"),er=document.getElementById("er"),ep=[...document.getElementById("epre").children];
-const setE=v=>{v=+v;er.value=v;document.getElementById("ev").textContent=v;document.getElementById("ev2").textContent=v+"%";ex.style.setProperty("--e",Math.max(0,Math.min(1,1-(v-5)*.0108)).toFixed(3));ex.style.setProperty("--g2a",((1-v/100)*.82).toFixed(3));ep.forEach(b=>b.classList.toggle("on",+b.textContent===v));const f=document.querySelector("#d3 iframe");if(f)f.contentWindow.postMessage({vlt:v},"*")};
+const setE=v=>{v=+v;er.value=v;document.getElementById("ev").textContent=v;document.getElementById("ev2").textContent=v+"%";ex.style.setProperty("--e",Math.max(0,Math.min(1,1-(v-5)*.0108)).toFixed(3));ex.style.setProperty("--e2",Math.max(0,Math.min(1,(v-5)/85)).toFixed(3));ex.style.setProperty("--g2a",((1-v/100)*.82).toFixed(3));ep.forEach(b=>b.classList.toggle("on",+b.textContent===v));const f=document.querySelector("#d3 iframe");if(f)f.contentWindow.postMessage({vlt:v},"*")};
 addEventListener("message",e=>{if(e.data&&e.data.car3d==="ready")setE(er.value)});
 er.addEventListener("input",e=>setE(e.target.value));ep.forEach(b=>b.onclick=()=>setE(b.textContent));
 document.getElementById("etabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...e.currentTarget.children].forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".vw").forEach(v=>v.classList.toggle("on",v.classList.contains(b.dataset.v)));const d3=document.getElementById("d3");if(b.dataset.v==="d3"&&!d3.firstChild){const f=document.createElement("iframe");f.src="car3d.html#embed";f.title="3D 차량";d3.appendChild(f)}document.getElementById("eai").textContent={out:"AI 연출 이미지 · 사진",d3:"시험용 3D 모형 · 끌어서 돌려 보세요",in:"AI 연출 이미지"}[b.dataset.v]});
 const sp=document.querySelector('.say p');(function w(el){[...el.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const x=document.createElement('span');x.className='w';x.textContent=t;f.append(x)});c.replaceWith(f)}else w(c)})})(sp);const ws=[...sp.querySelectorAll('.w')],shot=document.querySelector('.hero .shot'),cap=document.querySelector('.hero .cap');let tk=0;
-const onS=()=>{tk=0;const r=sp.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.88-r.top)/(r.height+vh*.3)));ws.forEach((x,i)=>x.classList.toggle('on',i/ws.length<p));const y=scrollY;if(y<hero.offsetHeight){shot.style.translate='0 '+(y*.14).toFixed(1)+'px';cap.style.opacity=Math.max(0,1-y/420).toFixed(2)}};
+const onS=()=>{tk=0;const r=sp.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.82-r.top)/(vh*.42+r.height*.4)));ws.forEach((x,i)=>x.classList.toggle('on',i/ws.length<p));const y=scrollY;if(y<hero.offsetHeight){shot.style.translate='0 '+(y*.14).toFixed(1)+'px';cap.style.opacity=Math.max(0,1-y/420).toFixed(2)}};
 addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(onS)},{passive:true});onS();
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
