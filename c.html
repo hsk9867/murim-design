@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>무림 · 메인 화면 시안 C</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preload" as="image" href="img/car-clear.webp">
+<link rel="preload" as="video" href="img/hero.mp4" type="video/mp4">
 <style>
 :root{--ink:#111;--g:#858585;--g2:#b5b5b5;--line:#e6e6e6;--tile:#f3f3f3;--t:.68}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -30,7 +30,7 @@ nav{display:flex;gap:26px;font-size:14.5px}
 
 /* 첫 화면 */
 .hero{position:relative;height:clamp(640px,100vh,1000px);background:#000;color:#fff;overflow:hidden}
-.hero .shot{position:absolute;left:50%;top:0;width:min(100%,1500px);transform:translate(-50%,-15%);aspect-ratio:1672/941}
+.hero .shot{position:absolute;left:50%;top:0;width:min(100%,1500px);transform:translate(-50%,-24%);aspect-ratio:16/9}.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hl{display:flex;gap:28px;justify-content:center;margin-top:26px}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot .tinted{opacity:var(--t);transition:opacity .7s ease}
 .hero .cap{position:absolute;left:0;right:0;bottom:70px;text-align:center;z-index:2}
@@ -141,7 +141,7 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
   .logo{font-size:20px;text-align:left;grid-column:1}
   .hr{gap:18px;font-size:14px}.hr .x{display:none}
   .hero{height:clamp(520px,78vh,660px)}
-  .hero .shot{width:100%;top:15%;transform:translateX(-50%)}
+  .hero .shot{width:100%;top:20%;transform:translateX(-50%)}
   .hero .cap{bottom:44px;padding:0 20px}
   .hero h1{font-size:23px}
   .tints{flex-wrap:wrap;justify-content:center}.tints span{flex:0 0 100%;margin:0 0 6px}
@@ -171,14 +171,13 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
 </div></header>
 
 <div class="hero">
-  <div class="shot"><img src="img/car-clear.webp" alt="차량"><img class="tinted" src="img/car-dark.webp" alt=""></div>
+  <div class="shot"><video id="hv" src="img/hero.mp4" muted playsinline autoplay preload="auto" aria-label="차량이 들어와 멈추는 영상"></video></div>
   <div class="cap">
     <h1>빛은 그대로, 열은 밖으로</h1>
     <p>무림 윈도우 필름</p>
-    <div class="tints" id="tints"><span>농도</span><button data-o="0">없음</button><button data-o=".3">70</button><button data-o=".5">50</button><button data-o=".68" class="on">35</button><button data-o=".86">15</button><button data-o="1">5</button></div>
-    <div><a class="ul buy">제품 보기</a></div>
+    <div class="hl"><a class="ul" href="#exp">농도 체험하기</a><a class="ul">제품 보기</a></div>
   </div>
-  <span class="ai">AI 연출 이미지 · 참고용 화면</span>
+  <span class="ai">AI 연출 영상 · 참고용 화면</span>
 </div>
 
 <div class="say rv"><p><b>무림은 썬팅필름을 직접 만들어 공급합니다.</b> 농도별 차이를 눈으로 보고, 성능 수치로 비교한 뒤 고르세요. 자동차와 건물, 그리고 안전을 위한 필름까지.</p></div>
@@ -271,8 +270,7 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
 
 <script>
 document.documentElement.classList.add('js');
-const R=document.documentElement,tints=document.getElementById('tints');
-tints.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tints.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));R.style.setProperty('--t',b.dataset.o);});
+const hv=document.getElementById('hv');const hend=()=>{if(hv.duration)hv.currentTime=hv.duration};if(matchMedia('(prefers-reduced-motion:reduce)').matches){hv.autoplay=false;hv.addEventListener('loadedmetadata',hend)}else{const p=hv.play();if(p)p.catch(()=>hv.readyState?hend():hv.addEventListener('loadedmetadata',hend))}
 const cv=document.getElementById('cmpv');cv.querySelector('input').addEventListener('input',e=>cv.style.setProperty('--p',e.target.value+'%'));
 const hdr=document.getElementById('hdr'),hero=document.querySelector('.hero');
 addEventListener('scroll',()=>hdr.classList.toggle('s',scrollY>hero.offsetHeight-70),{passive:true});
