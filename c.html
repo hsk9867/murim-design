@@ -30,7 +30,7 @@ nav{display:flex;gap:26px;font-size:14.5px}
 
 /* 첫 화면 */
 .hero{position:relative;height:clamp(640px,100vh,1000px);background:#000;color:#fff;overflow:hidden}
-.hero .shot{position:absolute;left:50%;top:0;width:min(100%,1500px);transform:translate(-50%,-24%);aspect-ratio:16/9}.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hl{display:flex;gap:28px;justify-content:center;margin-top:26px}
+.hero .shot{position:absolute;left:50%;top:0;width:min(100%,1500px);transform:translate(-50%,-24%);aspect-ratio:16/9}.shot video,.shot svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shot svg{opacity:0;transition:opacity .8s ease}.hero.done .shot svg{opacity:var(--c,0)}.hl{display:flex;gap:28px;justify-content:center;margin-top:22px}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot .tinted{opacity:var(--t);transition:opacity .7s ease}
 .hero .cap{position:absolute;left:0;right:0;bottom:70px;text-align:center;z-index:2}
@@ -171,10 +171,11 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
 </div></header>
 
 <div class="hero">
-  <div class="shot"><video id="hv" src="img/hero.mp4" muted playsinline autoplay preload="auto" aria-label="차량이 들어와 멈추는 영상"></video></div>
+  <div class="shot"><video id="hv" src="img/hero.mp4" muted playsinline autoplay preload="auto" aria-label="차량이 들어와 멈추는 영상"></video><svg id="hg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="hb"><feGaussianBlur stdDeviation="2.2"/></filter><mask id="hm1"><polygon fill="#fff" filter="url(#hb)" points="752,652 1020,650 1024,520 1000,518 920,528 840,555 775,598 752,618"/></mask><mask id="hm2"><polygon fill="#fff" filter="url(#hb)" points="1065,648 1067,520 1220,522 1330,540 1420,568 1505,600 1523,610 1505,630 1405,638"/></mask></defs><g mask="url(#hm1)"><image href="img/car-clear.webp" x="20.5" y="33.7" width="1897.7" height="1019" preserveAspectRatio="none"/></g><g mask="url(#hm2)"><image href="img/car-clear.webp" x="-178.5" y="33.7" width="2240.5" height="1019" preserveAspectRatio="none"/></g></svg></div>
   <div class="cap">
     <h1>빛은 그대로, 열은 밖으로</h1>
     <p>무림 윈도우 필름</p>
+    <div class="tints" id="tints"><span>농도</span><button data-c="1">없음</button><button data-c=".72">70</button><button data-c=".5">50</button><button data-c=".32">35</button><button data-c=".14">15</button><button data-c="0" class="on">5</button></div>
     <div class="hl"><a class="ul" href="#exp">농도 체험하기</a><a class="ul">제품 보기</a></div>
   </div>
   <span class="ai">AI 연출 영상 · 참고용 화면</span>
@@ -270,7 +271,9 @@ footer h5{color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:14px}f
 
 <script>
 document.documentElement.classList.add('js');
-const hv=document.getElementById('hv');const hend=()=>{if(hv.duration)hv.currentTime=hv.duration};if(matchMedia('(prefers-reduced-motion:reduce)').matches){hv.autoplay=false;hv.addEventListener('loadedmetadata',hend)}else{const p=hv.play();if(p)p.catch(()=>hv.readyState?hend():hv.addEventListener('loadedmetadata',hend))}
+const hv=document.getElementById('hv'),tints=document.getElementById('tints');const done=()=>hero.classList.add('done');hv.addEventListener('ended',done);const hend=()=>{if(hv.duration){hv.pause();hv.currentTime=hv.duration}done()};
+tints.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!hero.classList.contains('done'))hend();tints.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hero.style.setProperty('--c',b.dataset.c)});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){hv.autoplay=false;hv.addEventListener('loadedmetadata',hend)}else{const p=hv.play();if(p)p.catch(()=>hv.readyState?hend():hv.addEventListener('loadedmetadata',hend))}
 const cv=document.getElementById('cmpv');cv.querySelector('input').addEventListener('input',e=>cv.style.setProperty('--p',e.target.value+'%'));
 const hdr=document.getElementById('hdr'),hero=document.querySelector('.hero');
 addEventListener('scroll',()=>hdr.classList.toggle('s',scrollY>hero.offsetHeight-70),{passive:true});
