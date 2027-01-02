@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>무림 · 메인 화면 시안 D</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@400;500&display=swap">
+<style>
+:root{--bg:#f4f0e6;--ink:#33312d;--g:#8a8578;--g2:#b3ad9f;--line:#ddd6c7;--pad:60px;--sf:'Cormorant Garamond','Noto Serif KR',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;max-width:100%}
+body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip;max-width:100%;word-break:keep-all;font-size:14px;line-height:1.7}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}img{display:block;max-width:100%}
+.t{font-family:var(--sf);font-weight:500;font-size:15px;letter-spacing:.5em;margin-right:-.5em;line-height:1.8}
+.en{font-family:var(--sf);font-size:13px;letter-spacing:.42em;text-transform:uppercase}
+.meta{font-size:11.5px;letter-spacing:.14em;color:var(--g);display:flex;gap:12px;flex-wrap:wrap}.meta i{font-style:normal;opacity:.5}
+.ai{position:absolute;right:14px;bottom:12px;font-size:10px;letter-spacing:.04em;color:rgba(255,255,255,.62);z-index:3}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity 1.3s ease,transform 1.5s cubic-bezier(.16,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+header{position:fixed;left:0;right:0;top:0;z-index:30;color:#f6f0de;transition:color .4s,background .4s}
+header:before{content:"";position:absolute;inset:0 0 -60px;background:linear-gradient(rgba(0,0,0,.38),transparent);pointer-events:none;transition:opacity .4s}
+header.s{color:var(--ink);background:var(--bg)}header.s:before{opacity:0}
+.hd{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:88px;padding:0 var(--pad)}
+.logo{font-size:19px;font-weight:300;letter-spacing:.34em}
+nav{display:flex;gap:30px;font-size:12.5px;font-weight:500;letter-spacing:.16em}
+.hr{display:flex;justify-content:flex-end;gap:26px;font-size:12.5px;font-weight:500;letter-spacing:.16em;align-items:center}
+.srch{width:17px;height:17px;border:1.5px solid currentColor;border-radius:50%;position:relative;display:block}.srch:after{content:"";position:absolute;right:-6px;bottom:-4px;width:7px;height:1.5px;background:currentColor;transform:rotate(45deg)}
+.burger{display:none;width:24px;height:12px;position:relative}
+.burger:before,.burger:after{content:"";position:absolute;left:0;right:0;height:1.3px;background:currentColor;top:0}.burger:after{top:auto;bottom:0}
+
+/* 첫 화면: 사진이 천천히 바뀜 */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;background:#1d1b18;color:#f6f0de;overflow:hidden;touch-action:pan-y}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.sl.on{opacity:1}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.62) sepia(.14) brightness(.8);transform:scale(1.06)}
+.sl.on img{transform:none;transition:transform 9s cubic-bezier(.2,.5,.3,1)}
+.sl:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(20,17,12,.62))}
+.hcap{position:absolute;left:0;right:0;bottom:92px;text-align:center;z-index:2;padding:0 24px}
+.hcap .tx{position:absolute;left:24px;right:24px;bottom:0;opacity:0;transform:translateY(12px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.16,.7,.2,1);pointer-events:none}
+.hcap .tx.on{opacity:1;transform:none;transition-delay:.5s;pointer-events:auto}
+.hcap h1,.hcap h2{font-family:var(--sf);font-weight:500;font-size:17px;letter-spacing:.62em;margin-right:-.62em}
+.hcap p{max-width:640px;margin:20px auto 0;font-size:13.5px;font-weight:500;line-height:1.75}
+.dots{position:absolute;left:0;right:0;bottom:36px;display:flex;gap:12px;justify-content:center;z-index:3}
+.dots button{width:18px;height:18px;position:relative}.dots button:after{content:"";position:absolute;left:6px;top:6px;width:6px;height:6px;border-radius:50%;background:rgba(246,240,222,.38);transition:background .4s}.dots button.on:after{background:#f6f0de}
+
+.sec{padding:130px 0 0}
+.st{text-align:center;margin-bottom:56px;padding:0 24px}
+.st p{max-width:520px;margin:18px auto 0;color:var(--g);font-size:13.5px}
+.wrap{position:relative;padding:0 calc(var(--pad) + 14px)}
+.side{position:absolute;top:50%;left:22px;writing-mode:vertical-rl;text-orientation:upright;transform:translateY(-50%);font-family:var(--sf);font-size:10px;letter-spacing:.5em;color:var(--g)}
+.side.r{left:auto;right:22px}
+.row{display:grid;gap:18px}
+.row.a{grid-template-columns:2.06fr 1fr 1fr}.row.b{grid-template-columns:1fr 1fr 2.06fr}.row.f{grid-template-columns:repeat(5,1fr)}
+.cd .ph{position:relative;overflow:hidden;background:#d9d3c4;height:min(32vw,460px)}
+.row.f .cd .ph{height:auto;aspect-ratio:1/1.12}
+.cd .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) sepia(.1);transition:transform 1.6s cubic-bezier(.16,.7,.2,1)}
+.cd:hover .ph img{transform:scale(1.035)}
+.cd .ph.mul{background:#ebe6d8}.cd .ph.mul img{mix-blend-mode:multiply;filter:saturate(.6)}
+.cd h3{margin-top:26px;font-size:13.5px;letter-spacing:.42em}
+.cd p{margin:12px 0 16px;font-size:13px;color:#5c5950;max-width:460px}
+.row.f .cd h3{margin-top:18px;font-size:12.5px;letter-spacing:.3em}.row.f .cd p{margin:6px 0 0;font-size:12px;color:var(--g)}
+.note{margin-top:22px;font-size:11.5px;color:var(--g2);text-align:center}
+
+/* 사진 띠 */
+.band{position:relative;margin-top:130px;height:min(56vw,620px);min-height:380px;overflow:hidden;background:#1d1b18;color:#f6f0de;display:flex;align-items:center;justify-content:center;text-align:center}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.55) sepia(.14) brightness(.5)}
+.band:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(20,17,12,.5),rgba(20,17,12,.12) 70%)}
+.band .in{position:relative;z-index:2;padding:0 24px;max-width:700px}
+.band p{margin-top:18px;font-size:13.5px;font-weight:500}
+.lk{display:inline-block;margin-top:22px;font-size:11.5px;letter-spacing:.2em;padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1)}
+.lk:hover{background-size:0 1px;background-position:100% 100%}
+
+/* 농도 체험 */
+.exp{display:grid;grid-template-columns:1.75fr 1fr;gap:64px;align-items:center}
+.stage{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.stage img,.stage svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage svg{opacity:var(--c,.35);transition:opacity .7s ease}
+.stage .ai{right:auto;left:16px;bottom:auto;top:14px}
+.ctl .num{font-family:var(--sf);font-size:84px;line-height:1;font-weight:400;letter-spacing:-.01em}
+.ctl .num small{font-family:inherit;font-size:13px;letter-spacing:.3em;color:var(--g);margin-left:12px}
+.ctl .d{color:var(--g);font-size:13px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.chips button{font-size:13px;letter-spacing:.14em;color:var(--g);padding:6px 0;border-bottom:1px solid transparent;min-width:30px}
+.chips button.on{color:var(--ink);border-color:var(--ink)}
+.ctl .nt{font-size:11.5px;color:var(--g2);margin-top:26px}
+
+/* 거래처 */
+.lst{display:grid;grid-template-columns:1fr 1.7fr;gap:70px;align-items:start}
+.lst h2{line-height:2.1}
+.lst>div>p{margin-top:20px;color:#5c5950;font-size:13.5px;max-width:330px}
+.rows{border-top:1px solid var(--ink)}
+.rw{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);font-size:15px;letter-spacing:.06em;transition:padding .4s}
+.rw:hover{padding-left:12px}
+.rw i{font-family:var(--sf);font-style:normal;font-size:13px;color:var(--g);letter-spacing:.1em}
+.rw span{font-size:12.5px;color:var(--g);letter-spacing:0}
+.find{text-align:center;padding:0 24px}
+.find .inp{max-width:520px;margin:0 auto;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;padding:14px 2px;font-size:14px;color:var(--g2)}
+.find .inp b{font-weight:500;color:var(--ink);font-size:11.5px;letter-spacing:.2em}
+.reg{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;margin-top:28px;font-size:12.5px;letter-spacing:.08em;color:var(--g)}
+
+footer{margin-top:170px;padding:0 var(--pad) 40px;font-size:12.5px;color:#5c5950}
+.fg{display:grid;grid-template-columns:1.9fr repeat(4,1fr);gap:28px}
+footer h5{color:var(--ink);font-weight:600;font-size:11px;letter-spacing:.2em;margin-bottom:16px}footer li{list-style:none;margin-top:8px}
+.fl{font-size:19px;font-weight:300;letter-spacing:.34em;color:var(--ink)}
+.langs{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:70px;font-size:12px;color:var(--g)}
+.langs b{font-weight:500;color:var(--ink)}
+.copy{margin-top:16px;font-size:11.5px;color:var(--g2)}
+
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.sl img{transform:none}}
+@media (max-width:900px){
+  :root{--pad:20px}
+  .hd{height:62px;grid-template-columns:1fr auto}
+  nav{display:none}.burger{display:block}.hr .x{display:none}.hr{gap:20px}
+  .logo{font-size:17px}
+  .hcap{bottom:78px}.hcap h1,.hcap h2{font-size:15px;letter-spacing:.42em;margin-right:-.42em}.hcap p{font-size:13px;margin-top:16px}
+  .dots{bottom:26px}
+  .sec{padding-top:90px}.st{margin-bottom:38px}
+  .t{letter-spacing:.38em;margin-right:-.38em}
+  .wrap{padding:0 var(--pad)}.side{display:none}
+  .row.a,.row.b{grid-template-columns:1fr;gap:44px}
+  .cd .ph{height:auto;aspect-ratio:1/.82}
+  .row.b .cd:last-child{order:-1}
+  .row.f{grid-template-columns:1fr 1fr;gap:26px 12px}.row.f .cd:last-child{display:none}
+  .cd h3{margin-top:20px;letter-spacing:.32em}
+  .band{margin-top:90px;height:118vw;max-height:560px}
+  .exp{grid-template-columns:1fr;gap:30px}.stage{margin:0 calc(var(--pad) * -1)}
+  .ctl .num{font-size:66px}
+  .lst{grid-template-columns:1fr;gap:34px}
+  .rw{grid-template-columns:34px 1fr}.rw span{grid-column:2;margin-top:-12px}
+  footer{margin-top:110px}.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}.langs{margin-top:44px}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr"><div class="hd">
+  <a class="logo">MURIM</a>
+  <nav><a>제품</a><a href="#exp">썬팅 체험</a><a>판매·시공점</a><a>거래처</a><a>회사 소개</a></nav>
+  <div class="hr"><a class="x">KO</a><a class="x">견적 문의</a><a class="srch" aria-label="검색"></a><button class="burger" aria-label="메뉴"></button></div>
+</div></header>
+
+<div class="hero" id="hero">
+  <div class="sl on"><img src="img/room2.webp" alt="창으로 빛이 드는 실내" style="object-position:50% 60%"></div>
+  <div class="sl"><img src="img/building.webp" alt="유리 외벽 건물" loading="lazy"></div>
+  <div class="sl"><img src="img/film.webp" alt="썬팅필름 원단" loading="lazy"></div>
+  <div class="hcap">
+    <div class="tx on"><h1>빛에 품격을 더하다</h1><p>눈에 보이는 아름다움부터 눈에 보이지 않는 편안함까지,<br>무림은 빛의 새로운 기준을 만듭니다.</p></div>
+    <div class="tx"><h2>건물의 유리까지</h2><p>냉방비 절감과 사생활 보호.<br>사무실, 상가, 주택 유리에 맞춰 고릅니다.</p></div>
+    <div class="tx"><h2>만드는 곳이 직접 책임집니다</h2><p>원단 생산부터 검사, 출고까지<br>어떻게 관리하는지 공개합니다.</p></div>
+  </div>
+  <div class="dots" id="dots"><button class="on" aria-label="1번 사진"></button><button aria-label="2번 사진"></button><button aria-label="3번 사진"></button></div>
+  <span class="ai">AI 연출 이미지 · 임시 사진</span>
+</div>
+
+<div class="sec rv">
+  <div class="st"><h2 class="t">제품</h2></div>
+  <div class="wrap">
+    <span class="side">PRODUCTS</span><span class="side r">PRODUCTS</span>
+    <div class="row a">
+      <a class="cd"><div class="ph"><img src="img/win.webp" alt="차량 유리" loading="lazy"><span class="ai">AI 연출 이미지</span></div><h3 class="t">자동차용 필름</h3><p>농도에 따라 달라지는 외관과 사생활 보호를 확인하세요.</p><div class="meta">자동차 <i>|</i> 농도 5 – 70</div></a>
+      <a class="cd"><div class="ph"><img src="img/building.webp" alt="건물 유리" loading="lazy"><span class="ai">AI 연출 이미지</span></div><h3 class="t">건축용 필름</h3><p>사무실, 상가, 주택 유리에 맞춰 고릅니다.</p><div class="meta">건축 <i>|</i> 단열 · 사생활 보호</div></a>
+      <a class="cd"><div class="ph mul"><img src="img/roll.webp" alt="필름 원단" loading="lazy"></div><h3 class="t">안전·보호 필름</h3><p>유리가 깨질 때 흩어지는 것을 줄여 줍니다.</p><div class="meta">안전 <i>|</i> 보호</div></a>
+    </div>
+  </div>
+</div>
+
+<div class="band rv"><img src="img/driver.webp" alt="운전석에서 본 도로" loading="lazy">
+  <div class="in"><h2 class="t">운전석에서 느끼는 차이</h2><p>눈부심은 줄이고 시야는 그대로.<br>필름이 없을 때와 붙였을 때를 직접 비교해 보세요.</p><a class="lk" href="#exp">농도 체험하기</a></div>
+  <span class="ai">AI 연출 이미지</span>
+</div>
+
+<div class="sec rv" id="exp">
+  <div class="st"><h2 class="t">썬팅 농도 체험</h2><p>농도를 눌러 차의 인상이 어떻게 달라지는지 확인하세요.</p></div>
+  <div class="wrap">
+    <div class="exp">
+      <div class="stage" id="stage"><img src="img/g-side.webp" alt="차량 외부" loading="lazy"><svg viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="eb"><feGaussianBlur stdDeviation="2.2"/></filter><mask id="em1"><polygon fill="#fff" filter="url(#eb)" points="752,652 1020,650 1024,520 1000,518 920,528 840,555 775,598 752,618"/></mask><mask id="em2"><polygon fill="#fff" filter="url(#eb)" points="1065,648 1067,520 1220,522 1330,540 1420,568 1505,600 1523,610 1505,630 1405,638"/></mask></defs><g mask="url(#em1)"><image href="img/car-clear.webp" x="20.5" y="33.7" width="1897.7" height="1019" preserveAspectRatio="none"/></g><g mask="url(#em2)"><image href="img/car-clear.webp" x="-178.5" y="33.7" width="2240.5" height="1019" preserveAspectRatio="none"/></g></svg><span class="ai">AI 연출 이미지</span></div>
+      <div class="ctl">
+        <div class="num"><span id="ev">35</span><small>% VLT</small></div>
+        <p class="d">전체 유리 가시광선 투과율</p>
+        <div class="chips" id="chips"><button data-c="1" data-v="없음">없음</button><button data-c=".72" data-v="70">70</button><button data-c=".5" data-v="50">50</button><button data-c=".32" data-v="35" class="on">35</button><button data-c=".14" data-v="15">15</button><button data-c="0" data-v="5">5</button></div>
+        <a class="lk" href="car3d.html" style="margin-top:30px">3D로 돌려 보기</a>
+        <p class="nt">참고용 화면입니다. 실제 시공 결과와 밤길 시야는 다를 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec rv">
+  <div class="st"><h2 class="t">농도별 필름</h2></div>
+  <div class="wrap">
+    <span class="side">FILMS</span><span class="side r">FILMS</span>
+    <div class="row f">
+      <a class="cd"><div class="ph mul"><img src="img/f70.webp" alt="농도 70 필름" loading="lazy"></div><h3 class="t">제품명 A 70</h3><p>가시광선 투과율 00%</p></a>
+      <a class="cd"><div class="ph mul"><img src="img/f50.webp" alt="농도 50 필름" loading="lazy"></div><h3 class="t">제품명 A 50</h3><p>가시광선 투과율 00%</p></a>
+      <a class="cd"><div class="ph mul"><img src="img/f35.webp" alt="농도 35 필름" loading="lazy"></div><h3 class="t">제품명 A 35</h3><p>가시광선 투과율 00%</p></a>
+      <a class="cd"><div class="ph mul"><img src="img/f15.webp" alt="농도 15 필름" loading="lazy"></div><h3 class="t">제품명 A 15</h3><p>가시광선 투과율 00%</p></a>
+      <a class="cd"><div class="ph mul"><img src="img/f5.webp" alt="농도 5 필름" loading="lazy"></div><h3 class="t">제품명 A 5</h3><p>가시광선 투과율 00%</p></a>
+    </div>
+    <p class="note">제품명과 수치는 예시이며 실제 값이 아닙니다.</p>
+  </div>
+</div>
+
+<div class="band rv"><img src="img/film.webp" alt="필름 원단" loading="lazy">
+  <div class="in"><h2 class="t">직접 만들어 공급합니다</h2><p>무림은 썬팅필름을 직접 만들어 공급합니다.<br>원단 생산부터 검사, 출고까지 한곳에서 관리합니다.</p><a class="lk">제조·품질 보기</a></div>
+  <span class="ai">AI 연출 이미지</span>
+</div>
+
+<div class="sec rv">
+  <div class="wrap"><div class="lst">
+    <div><h2 class="t">함께할 거래처를<br>찾습니다</h2><p>시공점, 유통사, 해외 수입사 모두 환영합니다. 신청하시면 담당자가 확인 후 연락드립니다.</p></div>
+    <div class="rows">
+      <a class="rw"><i>01</i>도매 견적 요청<span>제품과 수량을 알려 주세요</span></a>
+      <a class="rw"><i>02</i>샘플 요청<span>직접 보고 결정하세요</span></a>
+      <a class="rw"><i>03</i>거래처 개설 신청<span>사업자 확인 후 등급이 정해집니다</span></a>
+      <a class="rw"><i>04</i>Global Inquiry<span>해외 바이어 상담</span></a>
+    </div>
+  </div></div>
+</div>
+
+<div class="sec rv">
+  <div class="st"><h2 class="t">가까운 시공점 찾기</h2></div>
+  <div class="find">
+    <div class="inp"><span>지역이나 업체 이름</span><b>검색</b></div>
+    <div class="reg"><span>서울</span><span>경기</span><span>인천</span><span>대전·세종·충청</span><span>부산·울산·경남</span><span>대구·경북</span><span>광주·전라</span><span>강원</span><span>제주</span></div>
+  </div>
+</div>
+
+<footer>
+  <div class="fg">
+    <div><div class="fl">MURIM</div><p style="margin-top:14px">썬팅필름 제조·도매·소매</p></div>
+    <div><h5>기업 소개</h5><ul><li>회사 소개</li><li>연혁</li><li>제조·품질</li><li>오시는 길</li></ul></div>
+    <div><h5>제품</h5><ul><li>자동차용</li><li>건축용</li><li>안전·보호</li><li>성능 비교</li></ul></div>
+    <div><h5>거래처</h5><ul><li>도매 견적</li><li>샘플 요청</li><li>거래처 개설</li><li>시공점 찾기</li></ul></div>
+    <div><h5>고객센터</h5><ul><li>문의하기</li><li>품질·보증</li><li>자주 묻는 질문</li><li>공지사항</li></ul></div>
+  </div>
+  <div class="langs"><b>한국어</b><span>English</span><span>简体中文</span><span>日本語</span><span>Español</span><span>Tiếng Việt</span><span>ไทย</span><span>हिन्दी</span></div>
+  <p class="copy">상호, 대표자, 사업자등록번호, 주소, 연락처는 확정 후 입력합니다. · 이용약관 · 개인정보처리방침</p>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const hero=document.getElementById('hero'),sl=[...hero.querySelectorAll('.sl')],tx=[...hero.querySelectorAll('.tx')],dt=[...document.getElementById('dots').children];
+let cur=0,tm;
+const show=i=>{cur=(i+sl.length)%sl.length;[sl,tx,dt].forEach(a=>a.forEach((x,k)=>x.classList.toggle('on',k===cur)));clearTimeout(tm);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setTimeout(()=>show(cur+1),6500)};
+dt.forEach((d,i)=>d.onclick=()=>show(i));show(0);
+let sx=null,sy=0;hero.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+hero.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4)show(cur+(dx<0?1:-1))},{passive:true});
+const hdr=document.getElementById('hdr'),hs=()=>hdr.classList.toggle('s',scrollY>hero.offsetHeight-80);addEventListener('scroll',hs,{passive:true});hs();
+const stage=document.getElementById('stage'),chips=document.getElementById('chips');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...chips.children].forEach(x=>x.classList.toggle('on',x===b));stage.style.setProperty('--c',b.dataset.c);const n=b.dataset.v==='없음';document.getElementById('ev').textContent=n?'–':b.dataset.v});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+</script>
+</body>
+</html>
